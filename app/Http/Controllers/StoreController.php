@@ -115,8 +115,18 @@ class StoreController extends Controller
         }
 
         // Filters
-        if (is_string(request('size')) && request('size') !== '') {
-            $query->whereHas('variants', fn ($q) => $q->where('size', request('size'))->where('is_active', true));
+        if (is_string($size = request('size')) && $size !== '') {
+            $genders = array_keys(array_filter(config('store.clothing_sizes'), fn ($sizes) => in_array($size, $sizes, true)));
+            $overrides = config('store.product_sizes');
+            $slugs = array_keys(array_filter($overrides, fn ($sizes) => in_array($size, $sizes, true)));
+
+            $query->where(fn ($products) => $products
+                ->whereHas('variants', fn ($v) => $v->where('size', $size)->where('is_active', true))
+                ->orWhere(fn ($sharedStock) => $sharedStock
+                    ->whereDoesntHave('category', fn ($category) => $category->where('slug', 'accessories'))
+                    ->whereHas('variants', fn ($v) => $v->whereNull('size')->where('is_active', true))
+                    ->where(fn ($sized) => $sized->whereIn('slug', $slugs)
+                        ->orWhere(fn ($standard) => $standard->whereNotIn('slug', array_keys($overrides))->whereIn('gender', $genders)))));
         }
         if (request('min_price')) {
             $query->where('base_price', '>=', request('min_price'));
@@ -230,6 +240,7 @@ class StoreController extends Controller
                     'color' => $v->color,
                     'color_hex' => $v->color_hex,
                     'size' => $v->size,
+                    'selectable_sizes' => $v->setRelation('product', $product)->selectableSizes(),
                     'price_modifier' => $v->price_modifier,
                     'final_price' => $v->final_price,
                     'stock' => $v->stock_quantity,

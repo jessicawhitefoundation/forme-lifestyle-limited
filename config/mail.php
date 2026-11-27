@@ -112,7 +112,7 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@shopforme.net'),
+        'address' => env('MAIL_FROM_ADDRESS', 'info@shopforme.net'),
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'FORMÉ')),
     ],
 
@@ -126,6 +126,7 @@ return [
         'name' => env('MAIL_ORDERS_FROM_NAME', env('MAIL_FROM_NAME', 'FORMÉ')),
     ],
 
-    'admin_address' => env('ADMIN_NOTIFICATION_EMAIL', 'hello@shopforme.net'),
+    // Where "new order" alerts go. Several addresses can be listed, separated by commas.
+    'admin_address' => array_values(array_filter(array_map('trim', explode(',', (string) env('ADMIN_NOTIFICATION_EMAIL', 'info@shopforme.net,orders@shopforme.net'))))),
 
 ];

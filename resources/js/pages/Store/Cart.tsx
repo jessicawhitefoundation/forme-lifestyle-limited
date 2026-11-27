@@ -6,6 +6,7 @@ import DeliveryEstimator from '@/components/DeliveryEstimator';
 interface CartItem {
     id: number;
     quantity: number;
+    selectable_sizes: string[];
     variant: { id: number; color: string | null; size: string | null; final_price: number; stock: number };
     product: { name: string; slug: string; image: string | null };
     line_total: number;
@@ -23,6 +24,9 @@ interface CartProps {
 export default function Cart({ cartItems: initialItems, states, lagosAreas, countries = [] }: CartProps) {
     const [items, setItems] = useState(initialItems);
 
+    const [savingSize, setSavingSize] = useState<number | null>(null);
+    const [bagError, setBagError] = useState('');
+    const needsSize = items.some(item => item.selectable_sizes?.length);
     const total = items.reduce((sum, i) => sum + i.variant.final_price * i.quantity, 0);
 
     const notifyLayout = () => window.dispatchEvent(new CustomEvent('cart-updated'));
@@ -38,6 +42,21 @@ export default function Cart({ cartItems: initialItems, states, lagosAreas, coun
             notifyLayout();
         } catch {
             // The quantity on screen stays as it was.
+        }
+    };
+
+    const chooseSize = async (item: CartItem, size: string) => {
+        if (!size) return;
+        setSavingSize(item.id);
+        setBagError('');
+        try {
+            await axios.patch(`/cart/${item.id}`, { quantity: item.quantity, size });
+            const { data } = await axios.get('/cart?json=1');
+            setItems(data.cartItems);
+        } catch (error) {
+            setBagError(axios.isAxiosError(error) ? error.response?.data?.error || 'Could not save the size. Please try again.' : 'Could not save the size. Please try again.');
+        } finally {
+            setSavingSize(null);
         }
     };
 
@@ -116,6 +135,15 @@ export default function Cart({ cartItems: initialItems, states, lagosAreas, coun
                                                 {[item.variant.color, item.variant.size].filter(Boolean).join(' / ')}
                                             </p>
                                         )}
+                                        {!!item.selectable_sizes?.length && (
+                                            <label style={{ display: 'block', marginBottom: '16px', fontSize: '13px' }}>
+                                                Choose a size for {item.product.name}{' '}
+                                                <select value="" disabled={savingSize !== null} onChange={e => chooseSize(item, e.target.value)}>
+                                                    <option value="">Select size</option>
+                                                    {item.selectable_sizes.map(size => <option key={size} value={size}>{size}</option>)}
+                                                </select>
+                                            </label>
+                                        )}
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                             <div style={{ display: 'flex', alignItems: 'center', border: '1px solid var(--forme-border)' }}>
                                                 <button onClick={() => updateQty(item, item.quantity - 1)} aria-label="Decrease quantity" style={{ width: '36px', height: '36px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '16px', color: 'var(--forme-text)' }}>−</button>
@@ -140,9 +168,10 @@ export default function Cart({ cartItems: initialItems, states, lagosAreas, coun
 
                             <DeliveryEstimator states={states} lagosAreas={lagosAreas} countries={countries} subtotal={total} />
 
-                            <Link href="/checkout" style={{ display: 'block', background: 'var(--forme-accent)', color: '#fff', textAlign: 'center', padding: '18px', textDecoration: 'none', fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '8px' }}>
+                            {bagError && <p role="alert">{bagError}</p>}
+                            {needsSize ? <p>Choose a size for each item before checking out.</p> : <Link href="/checkout" style={{ display: 'block', background: 'var(--forme-accent)', color: '#fff', textAlign: 'center', padding: '18px', textDecoration: 'none', fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '8px' }}>
                                 Proceed to Checkout
-                            </Link>
+                            </Link>}
                             <p style={{ fontSize: '11px', color: 'var(--forme-muted)', textAlign: 'center', marginBottom: '14px' }}>No account needed.</p>
                             <Link href="/shop" style={{ display: 'block', border: '1px solid var(--forme-text)', color: 'var(--forme-text)', textAlign: 'center', padding: '16px', textDecoration: 'none', fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase' }}>
                                 Continue Shopping

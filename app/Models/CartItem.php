@@ -7,7 +7,24 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CartItem extends Model
 {
-    protected $fillable = ['cart_id', 'product_variant_id', 'quantity'];
+    protected $fillable = ['cart_id', 'product_variant_id', 'quantity', 'selected_size'];
+
+    public function getSizeAttribute(): ?string
+    {
+        return $this->selected_size ?? $this->variant->size;
+    }
+
+    public function getVariantDescriptionAttribute(): string
+    {
+        return collect([$this->variant->color, $this->size])->filter()->implode(' / ');
+    }
+
+    public function needsSizeSelection(): bool
+    {
+        $sizes = $this->variant->selectableSizes();
+
+        return $sizes !== [] && ! in_array($this->selected_size, $sizes, true);
+    }
 
     public function cart(): BelongsTo
     {

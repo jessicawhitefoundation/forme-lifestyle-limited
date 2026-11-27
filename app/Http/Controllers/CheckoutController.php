@@ -37,9 +37,9 @@ class CheckoutController extends Controller
 
     public function show(OrderPricingService $pricing): Response|RedirectResponse
     {
-        $items = $this->getCart()->items()->with(['variant.product.images'])->get();
+        $items = $this->getCart()->items()->with(['variant.product.images', 'variant.product.category'])->get();
 
-        if ($items->isEmpty()) {
+        if ($items->isEmpty() || $items->contains(fn ($item) => $item->needsSizeSelection())) {
             return redirect()->route('cart.show');
         }
 
@@ -55,7 +55,7 @@ class CheckoutController extends Controller
         return Inertia::render('Store/Checkout', [
             'cartItems' => $items->map(fn ($item) => [
                 'product_name' => $item->variant->product->name,
-                'variant_description' => $item->variant->description,
+                'variant_description' => $item->variant_description,
                 'quantity' => $item->quantity,
                 'unit_price' => $item->variant->final_price,
                 'image' => $item->variant->product->images->first()
@@ -109,7 +109,7 @@ class CheckoutController extends Controller
         ]);
 
         $cart = $this->getCart();
-        $items = $cart->items()->with(['variant.product'])->get();
+        $items = $cart->items()->with(['variant.product.category'])->get();
 
         if ($items->isEmpty()) {
             return back()->withErrors(['cart' => 'Your bag is empty.']);
@@ -122,10 +122,8 @@ class CheckoutController extends Controller
                 return back()->withErrors(['cart' => 'One or more items in your bag is no longer available. Please update your bag.']);
             }
 
-            if ($variant->stock_quantity < $item->quantity) {
-                $size = $variant->size ? " ({$variant->size})" : '';
-
-                return back()->withErrors(['cart' => "Sorry, '{$variant->product->name}{$size}' only has {$variant->stock_quantity} left in stock. Please update your bag."]);
+            if ($item->needsSizeSelection()) {
+                return back()->withErrors(['cart' => "Choose a size for {$variant->product->name} before checking out."]);
             }
         }
 
@@ -423,11 +421,16 @@ class CheckoutController extends Controller
             ->selectRaw('order_items.product_variant_id as variant_id, SUM(order_items.quantity) as quantity')
             ->pluck('quantity', 'variant_id');
 
-        foreach ($items as $item) {
-            $available = (int) ($stock[$item->product_variant_id] ?? 0) - (int) ($held[$item->product_variant_id] ?? 0);
+        foreach ($items->groupBy('product_variant_id') as $variantId => $lines) {
+            $available = (int) ($stock[$variantId] ?? 0) - (int) ($held[$variantId] ?? 0);
+            if ($lines->sum('quantity') > $available) {
+                $variant = $lines->first()->variant;
+                $option = $variant->size ?: $variant->color;
+                $name = $variant->product->name.($option ? " ({$option})" : '');
 
-            if ($item->quantity > $available) {
-                $name = $item->variant->product->name.($item->variant->size ? " ({$item->variant->size})" : '');
+                if (empty($held[$variantId])) {
+                    return "Sorry, '{$name}' only has {$available} left in stock. Please update your bag.";
+                }
 
                 return $available <= 0
                     ? "Someone else is paying for the last '{$name}' right now. If they don't finish, it will be available again in a few minutes."
@@ -459,8 +462,9 @@ class CheckoutController extends Controller
             return null;
         }
 
-        $wanted = $items->mapWithKeys(fn ($i) => [$i->product_variant_id => (int) $i->quantity])->sortKeys()->all();
-        $existing = $order->items->mapWithKeys(fn ($i) => [$i->product_variant_id => (int) $i->quantity])->sortKeys()->all();
+        $lineKey = fn ($item) => $item->product_variant_id.':'.$item->selected_size;
+        $wanted = $items->groupBy($lineKey)->map(fn ($lines) => (int) $lines->sum('quantity'))->sortKeys()->all();
+        $existing = $order->items->groupBy($lineKey)->map(fn ($lines) => (int) $lines->sum('quantity'))->sortKeys()->all();
 
         return $wanted === $existing ? $order : null;
     }
@@ -505,7 +509,8 @@ class CheckoutController extends Controller
                     'order_id' => $order->id,
                     'product_variant_id' => $item->variant->id,
                     'product_name' => $item->variant->product->name,
-                    'variant_description' => $item->variant->description,
+                    'selected_size' => $item->selected_size,
+                    'variant_description' => $item->variant_description,
                     'quantity' => $item->quantity,
                     'unit_price' => $item->variant->final_price,
                     'total_price' => $item->variant->final_price * $item->quantity,
@@ -564,9 +569,9 @@ class CheckoutController extends Controller
             'shipping_country' => $order->shipping_country,
             'custom_fields' => $items->map(fn ($item) => [
                 'display_name' => $item->variant->product->name,
-                'variable_name' => 'item_'.$item->variant->id,
-                'value' => $item->variant->description
-                    ? $item->variant->description.' × '.$item->quantity
+                'variable_name' => 'item_'.$item->id,
+                'value' => $item->variant_description
+                    ? $item->variant_description.' × '.$item->quantity
                     : 'Qty: '.$item->quantity,
             ])->values()->all(),
         ];

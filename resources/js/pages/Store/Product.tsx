@@ -12,6 +12,7 @@ interface Variant {
     color: string | null;
     color_hex: string | null;
     size: string | null;
+    selectable_sizes?: string[];
     price_modifier: number;
     final_price: number;
     stock: number;
@@ -69,11 +70,8 @@ const C = {
 
 export default function ProductPage({ product, related }: ProductPageProps) {
     const colors = [...new Set(product.variants.filter(v => v.color).map(v => v.color!))];
-    const sizes  = [...new Set(product.variants.filter(v => v.size).map(v => v.size!))];
-
-    const [selectedColor, setSelectedColor] = useState<string | null>(() => {
-        return colors.length > 0 ? colors[0] : null;
-    });
+    const sizes = [...new Set(product.variants.flatMap(v => v.size ? [v.size] : (v.selectable_sizes ?? [])))];
+    const [selectedColor, setSelectedColor] = useState<string | null>(sizes.length ? null : (colors[0] ?? null));
     const [selectedSize, setSelectedSize] = useState<string | null>(null);
 
     const [selectedImage, setSelectedImage] = useState<number>(() => {
@@ -129,19 +127,23 @@ export default function ProductPage({ product, related }: ProductPageProps) {
         setZoomPos({ x: Math.min(100, Math.max(0, x)), y: Math.min(100, Math.max(0, y)) });
     }, []);
 
-    const selectedVariant = product.variants.find(v => {
-        if (colors.length && sizes.length) return v.color === selectedColor && v.size === selectedSize;
-        if (colors.length) return v.color === selectedColor;
-        if (sizes.length) return v.size === selectedSize;
-        return true;
-    }) ?? (product.variants.length === 1 ? product.variants[0] : null);
+    const matchesSize = (variant: Variant, size: string) => variant.size === size || !!variant.selectable_sizes?.includes(size);
+    const selectedVariant = product.variants.find(v =>
+        (!colors.length || v.color === selectedColor) &&
+        (!sizes.length || (selectedSize !== null && matchesSize(v, selectedSize)))
+    ) ?? null;
 
-    const isSizeAvailable = (size: string) => {
-        return product.variants.some(v =>
-            v.size === size &&
-            v.stock > 0 &&
-            (!selectedColor || v.color === selectedColor)
-        );
+    const isSizeAvailable = (size: string) => product.variants.some(v => matchesSize(v, size) && v.stock > 0);
+    const isColorAvailable = (color: string | null) => product.variants.some(v =>
+        v.color === color && v.stock > 0 && (!sizes.length || (selectedSize !== null && matchesSize(v, selectedSize)))
+    );
+    const handleSizeSelect = (size: string) => {
+        if (!isSizeAvailable(size)) return;
+        setSelectedSize(size);
+        setError('');
+        if (!product.variants.some(v => v.color === selectedColor && v.stock > 0 && matchesSize(v, size))) {
+            setSelectedColor(null);
+        }
     };
 
     const handleColorSelect = (color: string | null) => {
@@ -223,7 +225,7 @@ export default function ProductPage({ product, related }: ProductPageProps) {
         }
         setAdding(true);
         try {
-            const res = await axios.post('/cart', { variant_id: selectedVariant.id, quantity });
+            const res = await axios.post('/cart', { variant_id: selectedVariant.id, quantity, size: selectedSize });
             setAddedMsg('Added to bag!');
             setTimeout(() => setAddedMsg(''), 3000);
             window.dispatchEvent(new CustomEvent('cart-updated', { detail: res.data.count }));
@@ -406,22 +408,6 @@ export default function ProductPage({ product, related }: ProductPageProps) {
 
                         {product.short_description && <p style={{ fontSize: '14px', color: C.muted, lineHeight: '1.8', marginBottom: '32px' }}>{product.short_description}</p>}
 
-                        {/* Color picker */}
-                        {colors.length > 0 && (
-                            <div style={{ marginBottom: '24px' }}>
-                                <p style={{ fontSize: '11px', letterSpacing: '2px', textTransform: 'uppercase', color: C.muted, marginBottom: '12px' }}>
-                                    Color {selectedColor && <span style={{ color: C.text, fontWeight: 600 }}>— {selectedColor}</span>}
-                                </p>
-                                <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                                    {product.variants.filter((v, i, arr) => arr.findIndex(x => x.color === v.color) === i).map(v => (
-                                        <button key={v.id} onClick={() => handleColorSelect(v.color)}
-                                            title={v.color ?? ''}
-                                            style={{ width: '36px', height: '36px', borderRadius: '50%', background: v.color_hex || C.dim, border: `3px solid ${selectedColor === v.color ? C.text : 'transparent'}`, outline: `1px solid ${v.color_hex ? 'rgba(0,0,0,0.15)' : C.dim}`, cursor: 'pointer', transition: 'border-color 0.2s', boxSizing: 'border-box' }} />
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-
                         {/* Size picker */}
                         {sizes.length > 0 && (
                             <div style={{ marginBottom: '24px' }}>
@@ -439,12 +425,28 @@ export default function ProductPage({ product, related }: ProductPageProps) {
                                     {sizes.map(size => {
                                         const available = isSizeAvailable(size);
                                         return (
-                                            <button key={size} onClick={() => available && setSelectedSize(size)} disabled={!available}
+                                            <button key={size} onClick={() => handleSizeSelect(size)} disabled={!available} aria-pressed={selectedSize === size}
                                                 style={{ padding: '10px 16px', border: `1px solid ${selectedSize === size ? C.text : C.border}`, background: selectedSize === size ? C.text : 'transparent', color: !available ? C.dim : selectedSize === size ? C.bg : C.text, fontSize: '12px', letterSpacing: '1px', cursor: available ? 'pointer' : 'not-allowed', transition: 'all 0.2s', textDecoration: !available ? 'line-through' : 'none' }}>
                                                 {size}
                                             </button>
                                         );
                                     })}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Color picker */}
+                        {colors.length > 0 && (
+                            <div style={{ marginBottom: '24px' }}>
+                                <p style={{ fontSize: '11px', letterSpacing: '2px', textTransform: 'uppercase', color: C.muted, marginBottom: '12px' }}>
+                                    Color {selectedColor && <span style={{ color: C.text, fontWeight: 600 }}>— {selectedColor}</span>}
+                                </p>
+                                <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                                    {product.variants.filter((v, i, arr) => arr.findIndex(x => x.color === v.color) === i).map(v => (
+                                        <button key={v.id} onClick={() => handleColorSelect(v.color)} disabled={!isColorAvailable(v.color)} aria-pressed={selectedColor === v.color}
+                                            title={v.color ?? ''}
+                                            style={{ width: '36px', height: '36px', borderRadius: '50%', background: v.color_hex || C.dim, border: `3px solid ${selectedColor === v.color ? C.text : 'transparent'}`, outline: `1px solid ${v.color_hex ? 'rgba(0,0,0,0.15)' : C.dim}`, opacity: isColorAvailable(v.color) ? 1 : 0.45, cursor: isColorAvailable(v.color) ? 'pointer' : 'not-allowed', transition: 'border-color 0.2s', boxSizing: 'border-box' }} />
+                                    ))}
                                 </div>
                             </div>
                         )}
@@ -490,8 +492,8 @@ export default function ProductPage({ product, related }: ProductPageProps) {
 
                         {/* Add to bag button */}
                         <div style={{ display: 'flex', gap: '12px', marginBottom: '24px' }}>
-                            <button onClick={handleAddToCart} disabled={adding} style={{ flex: 1, background: C.text, color: C.bg, border: 'none', padding: '18px', fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase', cursor: 'pointer', transition: 'opacity 0.2s', opacity: adding ? 0.7 : 1 }}>
-                                {adding ? 'Adding...' : selectedVariant?.stock === 0 ? 'Out of Stock' : 'Add to Bag'}
+                            <button onClick={handleAddToCart} disabled={adding || !selectedVariant || selectedVariant.stock < 1} style={{ flex: 1, background: C.text, color: C.bg, border: 'none', padding: '18px', fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase', cursor: 'pointer', transition: 'opacity 0.2s', opacity: adding ? 0.7 : 1 }}>
+                                {adding ? 'Adding...' : sizes.length > 0 && !selectedSize ? 'Choose a size' : colors.length > 0 && !selectedColor ? 'Choose a colour' : !selectedVariant || selectedVariant.stock === 0 ? 'Out of Stock' : 'Add to Bag'}
                             </button>
                         </div>
 
@@ -647,7 +649,7 @@ export default function ProductPage({ product, related }: ProductPageProps) {
                     sizes={sizes}
                     isSizeAvailable={isSizeAvailable}
                     onSelectSize={(size) => {
-                        setSelectedSize(size);
+                        handleSizeSelect(size);
                         setError('');
                     }}
                     onRecommend={(label, chart) => chart === product.size_chart && setFitSize(label)}

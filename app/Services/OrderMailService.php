@@ -48,11 +48,12 @@ class OrderMailService
                     Log::info("Order confirmation email sent to {$order->customer_email} for Order #{$order->order_number}");
                 }
 
-                // 2. Send owner/admin notification
-                $adminEmail = config('mail.admin_address');
-                if (! empty($adminEmail)) {
-                    Mail::to($adminEmail)->send(new NewOrderAdminMail($order));
-                    Log::info("Admin new order notification sent to {$adminEmail} for Order #{$order->order_number}");
+                // 2. Send owner/admin notification (one alert to each store mailbox)
+                foreach ((array) config('mail.admin_address') as $adminEmail) {
+                    if (filled($adminEmail)) {
+                        Mail::to($adminEmail)->send(new NewOrderAdminMail($order));
+                        Log::info("Admin new order notification sent to {$adminEmail} for Order #{$order->order_number}");
+                    }
                 }
             } catch (\Throwable $e) {
                 Log::error("Failed to send order paid emails for Order #{$order->order_number}: {$e->getMessage()}", [

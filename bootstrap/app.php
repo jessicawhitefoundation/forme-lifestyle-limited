@@ -53,6 +53,8 @@ return Application::configure(basePath: dirname(__DIR__))
                         'email' => config('store.email'),
                         'whatsapp_display' => config('store.whatsapp_display'),
                         'whatsapp_number' => config('store.whatsapp_number'),
+                        'info_email' => config('store.info_email'),
+                        'second_whatsapp_number' => config('store.second_whatsapp_number'),
                     ],
                 ])
                     ->toResponse($request)

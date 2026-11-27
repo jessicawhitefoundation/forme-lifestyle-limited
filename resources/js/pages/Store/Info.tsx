@@ -11,6 +11,8 @@ interface Section {
 
 interface StoreContact {
     email: string;
+    info_email: string;
+    second_whatsapp_number: string;
     whatsapp_display: string;
     whatsapp_number: string;
 }
@@ -43,8 +45,14 @@ function buildPages(contact: StoreContact, threshold: string, freeDelivery: bool
             title: 'Contact Us',
             intro: 'Questions about an order, sizing or delivery? We are happy to help.',
             sections: [
-                { title: 'Email', body: emailLink },
-                { title: 'WhatsApp', body: whatsappLink },
+                // One shared mailbox is shown once; a separate inquiries address gets its own line.
+                ...(contact.info_email && contact.info_email !== contact.email
+                    ? [
+                        { title: 'Customer support', body: emailLink },
+                        { title: 'General inquiries', body: <a href={`mailto:${contact.info_email}`} style={{ color: 'var(--forme-accent)' }}>{contact.info_email}</a> },
+                    ]
+                    : [{ title: 'Email', body: emailLink }]),
+                { title: 'WhatsApp', body: <>{whatsappLink}<br /><a href={`https://wa.me/${contact.second_whatsapp_number}`} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--forme-accent)' }}>+{contact.second_whatsapp_number}</a></> },
                 { title: 'About an existing order', body: 'Please include your order reference so we can help you faster.' },
             ],
         },

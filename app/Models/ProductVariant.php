@@ -34,6 +34,16 @@ class ProductVariant extends Model
         return collect([$this->color, $this->size])->filter()->implode(' / ');
     }
 
+    public function selectableSizes(): array
+    {
+        if (filled($this->size) || $this->product?->category?->slug === 'accessories') {
+            return [];
+        }
+
+        return config('store.product_sizes.'.$this->product?->slug)
+            ?? config('store.clothing_sizes.'.$this->product?->gender, []);
+    }
+
     public function isInStock(): bool
     {
         return $this->stock_quantity > 0;

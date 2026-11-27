@@ -433,7 +433,7 @@ export default function Home({ featuredProducts, categories, newArrivals, heroSl
             {/* ── Newsletter strip ── */}
             <section style={{ background: C.surface, borderTop: `1px solid ${C.border}`, padding: '72px 24px', textAlign: 'center' }}>
                 <p style={{ fontSize: '9px', letterSpacing: '4px', textTransform: 'uppercase', color: C.accent, marginBottom: '16px' }}>Stay Close</p>
-                <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(22px,3vw,36px)', color: C.text, marginBottom: '12px', fontWeight: 400 }}>Get First Access</h3>
+                <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(22px,3vw,36px)', color: C.text, marginBottom: '12px', fontWeight: 400 }}>Get inFORMEd First</h3>
                 <p style={{ fontSize: '13px', color: C.muted, marginBottom: '32px' }}>New arrivals, exclusive offers and style notes — straight to your inbox.</p>
                 <form onSubmit={e => e.preventDefault()} style={{ display: 'flex', gap: '0', maxWidth: '440px', margin: '0 auto' }}>
                     <input type="email" placeholder="Your email address"

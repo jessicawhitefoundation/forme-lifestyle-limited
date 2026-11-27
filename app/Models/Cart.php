@@ -49,6 +49,7 @@ class Cart extends Model
         foreach ($sessionCart->items as $sessionItem) {
             $existingItem = $userCart->items()
                 ->where('product_variant_id', $sessionItem->product_variant_id)
+                ->where('selected_size', $sessionItem->selected_size)
                 ->first();
 
             if ($existingItem) {

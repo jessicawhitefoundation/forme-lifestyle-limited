@@ -19,7 +19,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -28,7 +28,7 @@
           "color_hex": "#5A5F66",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -37,7 +37,7 @@
           "color_hex": "#556040",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -46,7 +46,7 @@
           "color_hex": "#1C2541",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -70,7 +70,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 10,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -79,7 +79,7 @@
           "color_hex": "#556040",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 10,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -97,7 +97,7 @@
           "color_hex": "#4A1E33",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 10,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -121,7 +121,7 @@
           "color_hex": "#C48A92",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 15,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -130,7 +130,7 @@
           "color_hex": "#8A9A78",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 0,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -139,7 +139,7 @@
           "color_hex": "#9EC5EA",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -148,7 +148,7 @@
           "color_hex": "#1C2541",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -157,7 +157,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -166,7 +166,7 @@
           "color_hex": "#B79CCB",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -190,7 +190,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -199,7 +199,7 @@
           "color_hex": "#FFFFFF",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 6,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -208,7 +208,7 @@
           "color_hex": "#C48A92",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -217,7 +217,7 @@
           "color_hex": "#556040",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -226,7 +226,7 @@
           "color_hex": "#1C2541",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -250,7 +250,7 @@
           "color_hex": "#F4EFE6",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -259,7 +259,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -268,7 +268,7 @@
           "color_hex": "#E6A3B4",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -277,7 +277,7 @@
           "color_hex": "#556040",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -301,7 +301,7 @@
           "color_hex": "#A8988A",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 0,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -310,7 +310,7 @@
           "color_hex": "#C48A92",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 0,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -319,7 +319,7 @@
           "color_hex": "#8A9A78",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -328,7 +328,7 @@
           "color_hex": "#1C2541",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -337,7 +337,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -346,7 +346,7 @@
           "color_hex": "#BDBFC1",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -370,7 +370,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -379,7 +379,7 @@
           "color_hex": "#BDB0A0",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -388,7 +388,7 @@
           "color_hex": "#6B4F3F",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -397,7 +397,7 @@
           "color_hex": "#556040",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -406,7 +406,7 @@
           "color_hex": "#1C2541",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 0,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -415,7 +415,7 @@
           "color_hex": "#F2EBDD",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -424,7 +424,7 @@
           "color_hex": "#E3A6AE",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -448,7 +448,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 10,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -457,7 +457,7 @@
           "color_hex": "#EEE4D3",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 10,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -466,7 +466,7 @@
           "color_hex": "#1C2541",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 10,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -475,7 +475,7 @@
           "color_hex": "#8A9A78",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 10,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -499,7 +499,7 @@
           "color_hex": "#EEE4D3",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -508,7 +508,7 @@
           "color_hex": "#E6A3B4",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -517,7 +517,7 @@
           "color_hex": "#8A9A78",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -526,7 +526,7 @@
           "color_hex": "#9EC5EA",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 6,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -535,7 +535,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -559,7 +559,7 @@
           "color_hex": "#0f0101",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -568,7 +568,7 @@
           "color_hex": "#f7f7f7",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -577,7 +577,7 @@
           "color_hex": "#FFC0CB",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -601,7 +601,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -610,7 +610,7 @@
           "color_hex": "#f2f2f2",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -619,7 +619,7 @@
           "color_hex": "#2a380c",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -628,7 +628,7 @@
           "color_hex": "#FFC0CB",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -652,7 +652,7 @@
           "color_hex": "#ffffff",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 10,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -661,7 +661,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -670,7 +670,7 @@
           "color_hex": "#0f1340",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -694,7 +694,7 @@
           "color_hex": "#FFFFFF",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 7,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -703,7 +703,7 @@
           "color_hex": "#1C2541",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 6,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -712,7 +712,7 @@
           "color_hex": "#556040",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -721,7 +721,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 8,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -745,7 +745,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 8,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -754,7 +754,7 @@
           "color_hex": "#BDB0A0",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -763,7 +763,7 @@
           "color_hex": "#6B4F3F",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -772,7 +772,7 @@
           "color_hex": "#556040",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -796,7 +796,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -805,7 +805,7 @@
           "color_hex": "#5A5F66",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -814,7 +814,7 @@
           "color_hex": "#FFFFFF",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -823,7 +823,7 @@
           "color_hex": "#556040",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 6,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -832,7 +832,7 @@
           "color_hex": "#1C2541",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 0,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -856,7 +856,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -865,7 +865,7 @@
           "color_hex": "#EEE4D3",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -874,7 +874,7 @@
           "color_hex": "#1C2541",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -883,7 +883,7 @@
           "color_hex": "#8A9A78",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 0,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -907,7 +907,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -916,7 +916,7 @@
           "color_hex": "#4B3027",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -925,7 +925,7 @@
           "color_hex": "#F2EBDD",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -934,7 +934,7 @@
           "color_hex": "#FFFFFF",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 0,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -943,7 +943,7 @@
           "color_hex": "#E6A3B4",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -952,7 +952,7 @@
           "color_hex": "#556040",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -961,7 +961,7 @@
           "color_hex": "#4A1E33",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 21,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -985,7 +985,7 @@
           "color_hex": "#C48A92",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 6,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -994,7 +994,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1003,7 +1003,7 @@
           "color_hex": "#1C2541",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1012,7 +1012,7 @@
           "color_hex": "#556040",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1021,7 +1021,7 @@
           "color_hex": "#A8988A",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -1045,7 +1045,7 @@
           "color_hex": "#a38e7e",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1054,7 +1054,7 @@
           "color_hex": "#4e382a",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1063,7 +1063,7 @@
           "color_hex": "#a47e8a",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1072,7 +1072,7 @@
           "color_hex": "#3d4a37",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1081,7 +1081,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1090,7 +1090,7 @@
           "color_hex": "#0e1438",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1099,7 +1099,7 @@
           "color_hex": "#1c1b1b",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 5,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -1123,7 +1123,7 @@
           "color_hex": "#0a0a0a",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1132,7 +1132,7 @@
           "color_hex": "#ffffff",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1141,7 +1141,7 @@
           "color_hex": "#435240",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1150,7 +1150,7 @@
           "color_hex": "#ecedde",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -1174,7 +1174,7 @@
           "color_hex": "#405e4b",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1183,7 +1183,7 @@
           "color_hex": "#f7f6f6",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1192,7 +1192,7 @@
           "color_hex": "#121111",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1201,7 +1201,7 @@
           "color_hex": "#f0dfdf",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -1225,7 +1225,7 @@
           "color_hex": "#693b3b",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1234,7 +1234,7 @@
           "color_hex": "#e68171",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1243,7 +1243,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1252,7 +1252,7 @@
           "color_hex": "#ffffff",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -1276,7 +1276,7 @@
           "color_hex": "#ff9eBa",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1285,7 +1285,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1294,7 +1294,7 @@
           "color_hex": "#757474",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -1318,7 +1318,7 @@
           "color_hex": "#C48A92",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 6,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1327,7 +1327,7 @@
           "color_hex": "#FFFFFF",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1336,7 +1336,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1345,7 +1345,7 @@
           "color_hex": "#D9B9A3",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -1369,7 +1369,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1378,7 +1378,7 @@
           "color_hex": "#FFFFFF",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1387,7 +1387,7 @@
           "color_hex": "#F23FA0",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1396,7 +1396,7 @@
           "color_hex": "#C48A92",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }
@@ -1420,7 +1420,7 @@
           "color_hex": "#000000",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1429,7 +1429,7 @@
           "color_hex": "#556040",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1438,7 +1438,7 @@
           "color_hex": "#4A0F17",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 4,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         },
@@ -1447,7 +1447,7 @@
           "color_hex": "#4A1E33",
           "size": null,
           "price_modifier": "0.00",
-          "stock_quantity": 3,
+          "stock_quantity": 20,
           "sku": null,
           "is_active": true
         }

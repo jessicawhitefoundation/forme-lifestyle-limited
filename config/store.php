@@ -12,9 +12,21 @@ return [
     |
     */
 
-    'email' => env('STORE_EMAIL', 'hello@shopforme.net'),
+    'email' => env('STORE_EMAIL', 'info@shopforme.net'),
+    'info_email' => env('STORE_INFO_EMAIL', 'info@shopforme.net'),
     'whatsapp_display' => env('STORE_WHATSAPP_DISPLAY', '+234 702 612 6265'),
     'whatsapp_number' => env('STORE_WHATSAPP_NUMBER', '2347026126265'),
+    'second_whatsapp_number' => env('STORE_SECOND_WHATSAPP_NUMBER', '2347240580024'),
+
+    'clothing_sizes' => [
+        'female' => ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
+        'male' => ['S', 'M', 'L', 'XL', 'XXL'],
+        'unisex' => ['S', 'M', 'L', 'XL', 'XXL'],
+        'kids' => ['2-3', '4-5', '6-7', '8-9', '10-11', '12-13'],
+    ],
+    'product_sizes' => [
+        'the-adventurer-set' => ['2-3', '3-4', '4-5', '5-6', '7-8', '9-10', '11-12'],
+    ],
 
     /*
     |--------------------------------------------------------------------------

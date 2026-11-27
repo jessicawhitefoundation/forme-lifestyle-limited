@@ -94,7 +94,7 @@ class OrderPaymentService
 
     private function deductStock(Order $order): void
     {
-        foreach ($order->items as $item) {
+        foreach ($order->items->sortBy('product_variant_id') as $item) {
             /** @var ProductVariant|null $variant */
             $variant = ProductVariant::whereKey($item->product_variant_id)->lockForUpdate()->first();
 
@@ -116,8 +116,11 @@ class OrderPaymentService
             return;
         }
 
-        CartItem::where('cart_id', $order->cart_id)
-            ->whereIn('product_variant_id', $order->items->pluck('product_variant_id')->filter())
-            ->delete();
+        foreach ($order->items->whereNotNull('product_variant_id') as $item) {
+            CartItem::where('cart_id', $order->cart_id)
+                ->where('product_variant_id', $item->product_variant_id)
+                ->where('selected_size', $item->selected_size)
+                ->delete();
+        }
     }
 }

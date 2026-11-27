@@ -60,8 +60,8 @@ export default function StoreLayout({ children }: StoreLayoutProps) {
     };
 
     // Fallback keeps the layout from crashing if a page is ever rendered without the shared details.
-    const contact = (props.store_contact as { email: string; whatsapp_display: string; whatsapp_number: string } | undefined)
-        ?? { email: 'hello@shopforme.net', whatsapp_display: '+234 702 612 6265', whatsapp_number: '2347026126265' };
+    const contact = (props.store_contact as { email: string; info_email?: string; whatsapp_display: string; whatsapp_number: string; second_whatsapp_number?: string } | undefined)
+        ?? { email: 'info@shopforme.net', whatsapp_display: '+234 702 612 6265', whatsapp_number: '2347026126265' };
 
     const nav = [
         { label: 'Shop All', href: '/shop' },
@@ -245,7 +245,9 @@ export default function StoreLayout({ children }: StoreLayoutProps) {
                         <div>
                             <p style={{ fontSize: '11px', letterSpacing: '2.5px', textTransform: 'uppercase', marginBottom: '20px', color: C.accentLight || C.accent, fontWeight: 600 }}>Connect</p>
                             <a href={`mailto:${contact.email}`} style={{ display: 'block', fontSize: '14px', color: C.text, fontWeight: 400, marginBottom: '8px', textDecoration: 'none' }}>{contact.email}</a>
+                            {contact.info_email && contact.info_email !== contact.email && <a href={`mailto:${contact.info_email}`} style={{ display: 'block', fontSize: '14px', color: C.text, fontWeight: 400, marginBottom: '8px', textDecoration: 'none' }}>{contact.info_email}</a>}
                             <a href={`https://wa.me/${contact.whatsapp_number}`} target="_blank" rel="noopener noreferrer" style={{ display: 'block', fontSize: '14px', color: C.text, fontWeight: 400, marginBottom: '16px', textDecoration: 'none' }}>WhatsApp: {contact.whatsapp_display}</a>
+                            {contact.second_whatsapp_number && <a href={`https://wa.me/${contact.second_whatsapp_number}`} target="_blank" rel="noopener noreferrer" style={{ display: 'block', fontSize: '14px', color: C.text, fontWeight: 400, marginBottom: '16px', textDecoration: 'none' }}>WhatsApp: +{contact.second_whatsapp_number}</a>}
                             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginTop: '16px' }}>
                                 <a 
                                     href="https://www.instagram.com/4me_lifestyle?rpxt=YnByamwzdWg0MXc3"

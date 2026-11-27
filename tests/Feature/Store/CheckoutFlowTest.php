@@ -174,6 +174,24 @@ class CheckoutFlowTest extends TestCase
         ], $payload);
     }
 
+    public function test_selected_sizes_use_one_colour_stock_pool_and_are_saved_to_the_order(): void
+    {
+        $variant = $this->makeVariant(stock: 3);
+        $variant->update(['size' => null]);
+        $line = ['variant_id' => $variant->id, 'quantity' => 2];
+        $this->postJson('/cart', $line)->assertUnprocessable();
+        $this->postJson('/cart', $line + ['size' => 'S'])->assertOk();
+        $this->postJson('/cart', $line + ['size' => 'M'])->assertUnprocessable();
+        $this->postJson('/cart', array_replace($line, ['size' => 'M', 'quantity' => 1]))->assertOk();
+
+        $this->getJson('/cart?json=1')->assertJsonPath('cartItems.0.variant.size', 'S')
+            ->assertJsonPath('cartItems.1.variant.size', 'M');
+
+        $this->post('/checkout/initiate', $this->details())->assertSessionHasNoErrors();
+        $order = Order::latest('id')->firstOrFail();
+        $this->assertSame(['Black / S', 'Black / M'], $order->items()->orderBy('id')->pluck('variant_description')->all());
+    }
+
     public function test_a_guest_can_check_out_without_an_account(): void
     {
         $this->addToCart($this->makeVariant());
@@ -249,8 +267,8 @@ class CheckoutFlowTest extends TestCase
         Mail::fake();
         config([
             'mail.orders_from.address' => 'orders@shopforme.net',
-            'mail.admin_address' => 'hello@shopforme.net',
-            'store.email' => 'hello@shopforme.net',
+            'mail.admin_address' => ['info@shopforme.net', 'orders@shopforme.net'],
+            'store.email' => 'info@shopforme.net',
         ]);
         $this->addToCart($this->makeVariant());
         $this->initiate();
@@ -261,12 +279,31 @@ class CheckoutFlowTest extends TestCase
         // The customer can reply to the store's contact address.
         Mail::assertSent(NewOrderCustomerMail::class, fn ($mail) => $mail->hasTo($order->customer_email)
             && $mail->hasFrom('orders@shopforme.net')
-            && $mail->hasReplyTo('hello@shopforme.net'));
+            && $mail->hasReplyTo('info@shopforme.net'));
 
-        // The store's alert: replying writes to the customer.
-        Mail::assertSent(NewOrderAdminMail::class, fn ($mail) => $mail->hasTo('hello@shopforme.net')
-            && $mail->hasFrom('orders@shopforme.net')
-            && $mail->hasReplyTo($order->customer_email));
+        // The store's alert reaches each store mailbox; replying writes to the customer.
+        Mail::assertSent(NewOrderAdminMail::class, 2);
+        foreach (['info@shopforme.net', 'orders@shopforme.net'] as $mailbox) {
+            Mail::assertSent(NewOrderAdminMail::class, fn ($mail) => $mail->hasTo($mailbox)
+                && $mail->hasFrom('orders@shopforme.net')
+                && $mail->hasReplyTo($order->customer_email));
+        }
+    }
+
+    public function test_the_order_alert_address_setting_accepts_a_comma_separated_list(): void
+    {
+        $_ENV['ADMIN_NOTIFICATION_EMAIL'] = ' info@shopforme.net , orders@shopforme.net,';
+        $_SERVER['ADMIN_NOTIFICATION_EMAIL'] = $_ENV['ADMIN_NOTIFICATION_EMAIL'];
+        putenv('ADMIN_NOTIFICATION_EMAIL='.$_ENV['ADMIN_NOTIFICATION_EMAIL']);
+
+        try {
+            $config = require config_path('mail.php');
+        } finally {
+            unset($_ENV['ADMIN_NOTIFICATION_EMAIL'], $_SERVER['ADMIN_NOTIFICATION_EMAIL']);
+            putenv('ADMIN_NOTIFICATION_EMAIL');
+        }
+
+        $this->assertSame(['info@shopforme.net', 'orders@shopforme.net'], $config['admin_address']);
     }
 
     public function test_a_repeated_payment_notice_does_not_deduct_stock_or_notify_twice(): void

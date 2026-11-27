@@ -7,6 +7,7 @@ use App\Models\CartItem;
 use App\Models\ProductVariant;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 
 class CartController extends Controller
@@ -25,17 +26,18 @@ class CartController extends Controller
     public function show(Request $request)
     {
         $cart = $this->getCart();
-        $items = $cart->items()->with(['variant.product.images'])->get();
+        $items = $cart->items()->with(['variant.product.images', 'variant.product.category'])->get();
 
         $data = [
             'cartItems' => $items->map(fn ($item) => [
                 'id' => $item->id,
                 'quantity' => $item->quantity,
+                'selectable_sizes' => $item->needsSizeSelection() ? $item->variant->selectableSizes() : [],
                 'variant' => [
                     'id' => $item->variant->id,
                     'color' => $item->variant->color,
                     'color_hex' => $item->variant->color_hex,
-                    'size' => $item->variant->size,
+                    'size' => $item->size,
                     'final_price' => $item->variant->final_price,
                     'stock' => $item->variant->stock_quantity,
                 ],
@@ -67,6 +69,7 @@ class CartController extends Controller
     {
         $request->validate([
             'variant_id' => 'required|exists:product_variants,id',
+            'size' => 'nullable|string|max:20',
             'quantity' => 'required|integer|min:1|max:100',
         ]);
 
@@ -76,27 +79,34 @@ class CartController extends Controller
             return response()->json(['error' => 'This item is no longer available'], 422);
         }
 
-        if ($variant->stock_quantity < $request->quantity) {
-            return response()->json(['error' => 'Not enough stock'], 422);
+        $sizes = $variant->selectableSizes();
+        $size = $sizes === [] ? null : $request->input('size');
+        if ($sizes !== [] && ! in_array($size, $sizes, true)) {
+            return response()->json(['error' => 'Please choose an available size.'], 422);
         }
 
         $cart = $this->getCart();
-        $item = $cart->items()->where('product_variant_id', $variant->id)->first();
 
-        if ($item) {
-            $newQty = $item->quantity + $request->quantity;
-            if ($newQty > $variant->stock_quantity) {
+        return DB::transaction(function () use ($cart, $variant, $size, $request) {
+            Cart::whereKey($cart->id)->lockForUpdate()->firstOrFail();
+            $lines = $cart->items()->where('product_variant_id', $variant->id)->get();
+            if ($lines->sum('quantity') + $request->quantity > $variant->stock_quantity) {
                 return response()->json(['error' => 'Not enough stock'], 422);
             }
-            $item->update(['quantity' => $newQty]);
-        } else {
-            $cart->items()->create([
-                'product_variant_id' => $variant->id,
-                'quantity' => $request->quantity,
-            ]);
-        }
 
-        return response()->json(['count' => $cart->fresh()->count, 'message' => 'Added to cart']);
+            $item = $lines->firstWhere('selected_size', '===', $size);
+            if ($item) {
+                $item->increment('quantity', $request->quantity);
+            } else {
+                $cart->items()->create([
+                    'product_variant_id' => $variant->id,
+                    'selected_size' => $size,
+                    'quantity' => $request->quantity,
+                ]);
+            }
+
+            return response()->json(['count' => $cart->fresh()->count, 'message' => 'Added to cart']);
+        });
     }
 
     public function update(Request $request, CartItem $cartItem): JsonResponse
@@ -110,15 +120,38 @@ class CartController extends Controller
 
         $request->validate([
             'quantity' => 'required|integer|min:1|max:100',
+            'size' => 'nullable|string|max:20',
         ]);
 
-        if ($request->quantity > $cartItem->variant->stock_quantity) {
-            return response()->json(['error' => 'Not enough stock'], 422);
-        }
+        return DB::transaction(function () use ($cart, $cartItem, $request) {
+            Cart::whereKey($cart->id)->lockForUpdate()->firstOrFail();
+            $item = $cart->items()->findOrFail($cartItem->id);
+            $others = $cart->items()->where('product_variant_id', $item->product_variant_id)->whereKeyNot($item->id);
+            if ($request->quantity > $item->quantity && $others->sum('quantity') + $request->quantity > $item->variant->stock_quantity) {
+                return response()->json(['error' => 'Not enough stock'], 422);
+            }
 
-        $cartItem->update(['quantity' => $request->quantity]);
+            if ($request->filled('size')) {
+                $size = $request->input('size');
+                if (! in_array($size, $item->variant->selectableSizes(), true)) {
+                    return response()->json(['error' => 'Please choose an available size.'], 422);
+                }
 
-        return response()->json(['message' => 'Updated']);
+                $matching = $others->where('selected_size', $size)->first();
+                if ($matching) {
+                    $matching->increment('quantity', $request->quantity);
+                    $item->delete();
+
+                    return response()->json(['message' => 'Updated']);
+                }
+
+                $item->selected_size = $size;
+            }
+            $item->quantity = $request->quantity;
+            $item->save();
+
+            return response()->json(['message' => 'Updated']);
+        });
     }
 
     public function destroy(CartItem $cartItem): JsonResponse
